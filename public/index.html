@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ff">
+  <meta name="description" content="Explore career paths, prepare for your next opportunity, and find jobs with CareerPath.">
+  <title>CareerPath — Find your next direction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container py-3" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>CareerPath</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <a class="nav-link" href="#jobs">Find jobs</a>
+          <a class="nav-link" href="#careers">Explore careers</a>
+          <a class="nav-link" href="resume-builder.html">Career toolkit</a>
+          <a class="nav-link" href="#login">Log in</a>
+          <a class="btn btn-primary-soft ms-lg-2" href="register.html">Create account <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Your next chapter starts here</span>
+          <h1>Make your next move <span class="gradient-text">a confident one.</span></h1>
+          <p class="hero-lede">Discover careers that fit your strengths, build skills employers value, and find your next opportunity — all in one place.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#careers">Explore career paths <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light btn-lg" href="#jobs">Browse opportunities</a>
+          </div>
+          <div class="hero-note"><span class="note-check">✓</span> Practical guidance for every step of your journey</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="hero-card career-card-float">
+            <span class="mini-icon lavender">✦</span>
+            <div><small>Explore your potential</small><strong>11 career paths</strong></div>
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="hero-card opportunity-card-float">
+            <span class="mini-icon blue">⌕</span>
+            <div><small>Take the next step</small><strong>Opportunities to grow</strong></div>
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="hero-monogram">C<span>.</span></div>
+          <div class="hero-sparkle sparkle-one">✦</div>
+          <div class="hero-sparkle sparkle-two">✧</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block login-section" id="login">
+      <div class="container login-layout">
+        <div class="section-heading">
+          <span class="eyebrow">Welcome back</span>
+          <h2>Pick up where <span class="gradient-text">you left off.</span></h2>
+          <p>Sign in to explore career paths and discover opportunities curated for your goals.</p>
+        </div>
+        <form class="form-card login-card" id="loginForm">
+          <div class="form-card-heading">
+            <div><h3>Log in to CareerPath</h3><p>Your next step is waiting.</p></div>
+            <span class="form-icon">↗</span>
+          </div>
+          <label class="form-label" for="loginIdentity">Username or email</label>
+          <input class="form-control" id="loginIdentity" name="username_or_email" autocomplete="username" required>
+          <label class="form-label mt-3" for="loginPassword">Password</label>
+          <input class="form-control" id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+          <div class="form-message" id="loginMessage" role="status" aria-live="polite"></div>
+          <button class="btn btn-primary w-100 mt-3" type="submit">Log in <span aria-hidden="true">→</span></button>
+          <p class="form-footnote">New to CareerPath? <a href="register.html">Create your free account</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section-block jobs-section" id="jobs">
+      <div class="container">
+        <div class="section-topline">
+          <div class="section-heading">
+            <span class="eyebrow">Your next opportunity</span>
+            <h2>Find a role that <span class="gradient-text">fits your future.</span></h2>
+            <p>Search available listings and take a closer look at your options.</p>
+          </div>
+          <a class="text-link d-none d-md-inline-flex" href="dashboard.html">Go to dashboard <span aria-hidden="true">→</span></a>
+        </div>
+        <form class="search-panel" id="jobSearchForm" role="search">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <label class="visually-hidden" for="jobTitle">Job title or keyword</label>
+            <input id="jobTitle" name="title" placeholder="Job title or keyword">
+          </div>
+          <span class="search-divider" aria-hidden="true"></span>
+          <div class="search-field">
+            <span class="search-icon location-icon" aria-hidden="true">⌖</span>
+            <label class="visually-hidden" for="jobLocation">Location</label>
+            <input id="jobLocation" name="location" placeholder="City or remote">
+          </div>
+          <button class="btn btn-primary search-button" type="submit">Search jobs <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="results-heading">
+          <h3>Open opportunities</h3>
+          <span id="jobCount" class="result-count"></span>
+        </div>
+        <div class="job-grid" id="jobList" aria-live="polite">
+          <p class="loading-state">Finding opportunities for you…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block career-section" id="careers">
+      <div class="container">
+        <div class="section-topline">
+          <div class="section-heading">
+            <span class="eyebrow">Find your direction</span>
+            <h2>Explore a career <span class="gradient-text">that feels like you.</span></h2>
+            <p>Get to know different career paths, the skills they use, and where to begin.</p>
+          </div>
+          <div class="career-controls">
+            <label class="visually-hidden" for="careerSearch">Filter career paths</label>
+            <input class="form-control career-filter" id="careerSearch" type="search" placeholder="Filter career paths">
+          </div>
+        </div>
+        <div class="career-grid" id="careerList" aria-live="polite">
+          <p class="loading-state">Loading career paths…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-banner container">
+      <div><span class="eyebrow eyebrow-light">Your journey, your pace</span><h2>Ready to take the first step?</h2><p>Create an account and make CareerPath your space to plan what comes next.</p></div>
+      <a class="btn btn-white" href="register.html">Get started <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">C</span>CareerPath</a><p>Helping you find your next direction.</p><span>© <span id="year"></span> CareerPath</span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const api = async (path, options = {}) => {
+      const response = await fetch(path, {
+        ...options,
+        headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) }
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      return data;
+    };
+
+    const el = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    function renderJobs(jobs) {
+      const list = document.getElementById("jobList");
+      list.replaceChildren();
+      document.getElementById("jobCount").textContent = jobs.length ? `${jobs.length} found` : "";
+      if (!jobs.length) {
+        list.append(el("p", "empty-state", "No jobs matched your search. Try another title or location."));
+        return;
+      }
+      jobs.forEach((job) => {
+        const card = el("article", "job-card");
+        const top = el("div", "job-card-top");
+        const icon = el("span", "job-icon", (job.title || "J").trim().charAt(0).toUpperCase());
+        const tag = el("span", job.is_sample ? "sample-tag" : "job-tag", job.is_sample ? "Sample listing" : (job.employment_type || "Opportunity"));
+        top.append(icon, tag);
+        const title = el("h4", "job-title", job.display_title || `${job.title || "Opportunity"}${job.is_sample ? " (Sample)" : ""}`);
+        const company = el("p", "job-company", job.company || "Company details unavailable");
+        const location = el("p", "job-location", `⌖  ${job.location || "Location not specified"}`);
+        const description = el("p", "job-description", job.description || "Explore the role and its requirements.");
+        const skills = el("p", "job-skills", job.required_skills ? `Skills: ${job.required_skills}` : "");
+        const action = el("a", "job-action", "View and apply");
+        action.href = "dashboard.html";
+        action.setAttribute("aria-label", `View and apply for ${job.title || "this job"}`);
+        card.append(top, title, company, location, description);
+        if (job.required_skills) card.append(skills);
+        card.append(action);
+        list.append(card);
+      });
+    }
+
+    function renderCareers(careers) {
+      const list = document.getElementById("careerList");
+      list.replaceChildren();
+      if (!careers.length) {
+        list.append(el("p", "empty-state", "No career paths match that filter."));
+        return;
+      }
+      careers.forEach((career, index) => {
+        const card = el("article", "career-card");
+        const heading = el("div", "career-card-heading");
+        heading.append(el("span", `career-number tone-${index % 4}`, String(index + 1).padStart(2, "0")));
+        heading.append(el("span", "career-arrow", "↗"));
+        const title = el("h3", "", career.title || "Career path");
+        const description = el("p", "career-description", career.description || "Explore this career and its opportunities.");
+        const skillsLabel = el("span", "detail-label", "SKILLS TO EXPLORE");
+        const skills = el("p", "career-detail", career.required_skills || "Skills vary by role.");
+        const roadmap = el("details", "career-roadmap");
+        const summary = el("summary", "", "View roadmap & certifications");
+        roadmap.append(summary);
+        if (career.roadmap) roadmap.append(el("p", "career-detail roadmap-copy", career.roadmap));
+        if (career.certifications) {
+          roadmap.append(el("span", "detail-label", "SUGGESTED CERTIFICATIONS"));
+          roadmap.append(el("p", "career-detail", career.certifications));
+        }
+        card.append(heading, title, description, skillsLabel, skills, roadmap);
+        list.append(card);
+      });
+    }
+
+    let allCareers = [];
+    async function loadJobs(title = "", location = "") {
+      const list = document.getElementById("jobList");
+      list.replaceChildren(el("p", "loading-state", "Finding opportunities for you…"));
+      try {
+        const params = new URLSearchParams();
+        if (title) params.set("title", title);
+        if (location) params.set("location", location);
+        const query = params.toString();
+        const jobs = await api(`/api/jobs${query ? `?${query}` : ""}`);
+        renderJobs(jobs);
+      } catch (error) {
+        list.replaceChildren(el("p", "error-state", error.message));
+        document.getElementById("jobCount").textContent = "";
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = document.getElementById("loginMessage");
+      const button = form.querySelector("button[type=submit]");
+      message.textContent = "";
+      button.disabled = true;
+      button.textContent = "Signing in…";
+      try {
+        const result = await api("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            username_or_email: form.elements.username_or_email.value.trim(),
+            password: form.elements.password.value
+          })
+        });
+        sessionStorage.setItem("careerpath_token", result.token);
+        sessionStorage.setItem("careerpath_user", JSON.stringify(result.user));
+        window.location.href = result.user.role === "admin" ? "admin.html" : "dashboard.html";
+      } catch (error) {
+        message.textContent = error.message;
+        message.className = "form-message is-error";
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Log in <span aria-hidden="true">→</span>';
+      }
+    });
+
+    document.getElementById("jobSearchForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      loadJobs(document.getElementById("jobTitle").value.trim(), document.getElementById("jobLocation").value.trim());
+    });
+    document.getElementById("careerSearch").addEventListener("input", (event) => {
+      const query = event.target.value.trim().toLowerCase();
+      renderCareers(allCareers.filter((career) =>
+        [career.title, career.description, career.required_skills].some((value) => (value || "").toLowerCase().includes(query))
+      ));
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadJobs();
+    api("/api/careers").then((careers) => {
+      allCareers = careers;
+      renderCareers(allCareers);
+    }).catch((error) => {
+      document.getElementById("careerList").replaceChildren(el("p", "error-state", error.message));
+    });
+  </script>
+</body>
+</html>

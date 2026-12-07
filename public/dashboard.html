@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ff">
+  <title>Your dashboard — CareerPath</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <header class="site-header dashboard-header">
+    <nav class="navbar container py-3" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>CareerPath</a>
+      <div class="dashboard-nav">
+        <a href="resume-builder.html">Resume</a>
+        <a href="mock-tests.html">Mock tests</a>
+        <a href="experience.html">Experiences</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <button class="btn btn-outline-secondary btn-sm" id="logoutButton" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+  <main class="container dashboard-main">
+    <section class="dashboard-welcome">
+      <div>
+        <span class="eyebrow">Your career space</span>
+        <h1>Welcome, <span class="gradient-text" id="userName">there</span>.</h1>
+        <p>Every step counts. Explore opportunities and find the path that feels right for you.</p>
+      </div>
+      <a class="btn btn-primary" href="index.html#careers">Explore career paths <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="dashboard-stats" aria-label="CareerPath overview">
+      <article class="stat-card">
+        <span class="stat-icon tone-bg-purple">✦</span>
+        <div><span class="stat-label">Career paths</span><strong id="careerCount">—</strong><small>to explore</small></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon tone-bg-blue">⌕</span>
+        <div><span class="stat-label">Open opportunities</span><strong id="jobCount">—</strong><small>listed right now</small></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon tone-bg-pink">◎</span>
+        <div><span class="stat-label">Your next step</span><strong class="stat-word">Explore</strong><small>jobs and careers below</small></div>
+      </article>
+    </section>
+
+    <section class="dashboard-section dashboard-tools">
+      <div class="section-topline">
+        <div class="section-heading"><span class="eyebrow">Your toolkit</span><h2>Small steps, <span class="gradient-text">real progress.</span></h2></div>
+      </div>
+      <div class="tool-link-grid">
+        <a href="resume-builder.html">Build a resume <span>→</span></a>
+        <a href="resume-score.html">Check resume score <span>→</span></a>
+        <a href="mock-interview.html">Practice interviews <span>→</span></a>
+        <a href="mock-tests.html">Take a mock test <span>→</span></a>
+        <a href="experience.html">Share an experience <span>→</span></a>
+        <a href="projects.html">Upload a project <span>→</span></a>
+        <a href="roadmap.html">View a roadmap <span>→</span></a>
+        <a href="skill-gap.html">Analyze skill gaps <span>→</span></a>
+        <a href="leaderboard.html">See leaderboard <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="opportunities">
+      <div class="section-topline">
+        <div class="section-heading"><span class="eyebrow">A good place to start</span><h2>Opportunities for <span class="gradient-text">what’s next.</span></h2></div>
+        <a class="text-link" href="index.html#jobs">Search all jobs <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="job-grid dashboard-job-grid" id="dashboardJobs" aria-live="polite"><p class="loading-state">Loading opportunities…</p></div>
+    </section>
+
+    <section class="dashboard-section" id="recommended">
+      <div class="section-topline">
+        <div class="section-heading"><span class="eyebrow">Find your direction</span><h2>Career paths to <span class="gradient-text">get curious about.</span></h2></div>
+        <a class="text-link" href="index.html#careers">Explore all paths <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="career-grid dashboard-career-grid" id="dashboardCareers" aria-live="polite"><p class="loading-state">Loading career paths…</p></div>
+    </section>
+    <div class="form-message dashboard-message" id="dashboardMessage" role="status" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">C</span>CareerPath</a><p>Helping you find your next direction.</p><span>© <span id="year"></span> CareerPath</span></div></footer>
+  <script>
+    const token = sessionStorage.getItem("careerpath_token");
+    const storedUser = sessionStorage.getItem("careerpath_user");
+    if (!token || !storedUser) window.location.replace("index.html#login");
+    let user = {};
+    try { user = JSON.parse(storedUser || "{}"); } catch (_) { user = {}; }
+    if (user.role === "admin") window.location.replace("admin.html");
+    document.getElementById("userName").textContent = (user.full_name || "there").split(" ")[0];
+
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    async function getData(path, options = {}) {
+      const response = await fetch(path, {
+        ...options,
+        headers: {
+          ...(options.headers || {}),
+          Authorization: `Bearer ${token}`
+        }
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Unable to load this section.");
+      return data;
+    }
+    function renderJobCards(container, jobs) {
+      container.replaceChildren();
+      jobs.slice(0, 3).forEach((job) => {
+        const card = make("article", "job-card");
+        const top = make("div", "job-card-top");
+        top.append(make("span", "job-icon", (job.title || "J").trim().charAt(0).toUpperCase()));
+        top.append(make("span", job.is_sample ? "sample-tag" : "job-tag", job.is_sample ? "Sample listing" : (job.employment_type || "Opportunity")));
+        card.append(top, make("h3", "job-title", job.display_title || `${job.title}${job.is_sample ? " (Sample)" : ""}`));
+        card.append(make("p", "job-company", job.company || "Company details unavailable"));
+        card.append(make("p", "job-location", `⌖  ${job.location || "Location not specified"}`));
+        if (job.description) card.append(make("p", "job-description", job.description));
+        const apply = make("button", "job-action apply-button",
+          user.role === "student" ? "Apply for this job" : "Student account required");
+        apply.type = "button";
+        apply.disabled = user.role !== "student";
+        if (user.role === "student") {
+          apply.addEventListener("click", async () => {
+            const message = document.getElementById("dashboardMessage");
+            apply.disabled = true;
+            apply.textContent = "Submitting…";
+            try {
+              await getData("/api/applications", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ job_id: job.id })
+              });
+            } catch (error) {
+              message.textContent = error.message;
+              message.className = "form-message dashboard-message is-error";
+              apply.disabled = false;
+              apply.textContent = "Apply for this job";
+              return;
+            }
+            message.textContent = "Your application was submitted.";
+            message.className = "form-message dashboard-message is-success";
+            apply.textContent = "Application submitted";
+          });
+        }
+        card.append(apply);
+        container.append(card);
+      });
+      if (!jobs.length) container.append(make("p", "empty-state", "No opportunities are available right now."));
+    }
+    function renderCareerCards(container, careers) {
+      container.replaceChildren();
+      careers.slice(0, 4).forEach((career, index) => {
+        const card = make("article", "career-card");
+        const heading = make("div", "career-card-heading");
+        heading.append(make("span", `career-number tone-${index % 4}`, String(index + 1).padStart(2, "0")));
+        heading.append(make("span", "career-arrow", "↗"));
+        card.append(heading, make("h3", "", career.title));
+        card.append(make("p", "career-description", career.description || "Explore this career path."));
+        card.append(make("span", "detail-label", "SKILLS TO EXPLORE"));
+        card.append(make("p", "career-detail", career.required_skills || "Skills vary by role."));
+        container.append(card);
+      });
+      if (!careers.length) container.append(make("p", "empty-state", "Career paths could not be loaded."));
+    }
+    async function loadDashboard() {
+      const jobsContainer = document.getElementById("dashboardJobs");
+      const careersContainer = document.getElementById("dashboardCareers");
+      try {
+        const [jobs, careers] = await Promise.all([getData("/api/jobs"), getData("/api/careers")]);
+        document.getElementById("jobCount").textContent = String(jobs.length);
+        document.getElementById("careerCount").textContent = String(careers.length);
+        renderJobCards(jobsContainer, jobs);
+        renderCareerCards(careersContainer, careers);
+      } catch (error) {
+        jobsContainer.replaceChildren(make("p", "error-state", error.message));
+        careersContainer.replaceChildren(make("p", "error-state", error.message));
+      }
+    }
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        await fetch("/api/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+      } finally {
+        sessionStorage.removeItem("careerpath_token");
+        sessionStorage.removeItem("careerpath_user");
+        window.location.href = "index.html";
+      }
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if (token) loadDashboard();
+  </script>
+</body>
+</html>
